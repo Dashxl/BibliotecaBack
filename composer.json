@@ -1,0 +1,13 @@
+{
+    "name": "biblioteca/biblioteca-back",
+    "description": "API REST para biblioteca universitaria con Flight PHP y PostgreSQL.",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Biblioteca\\": "src/"
+        }
+    },
+    "require": {
+        "flightphp/core": "^3.18"
+    }
+}

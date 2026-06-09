@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'autores' => [
+        'table' => 'autores',
+        'from' => 'autores a',
+        'select' => 'a.*',
+        'idColumn' => 'a.id',
+        'columns' => ['nombre', 'nacionalidad', 'fecha_nacimiento'],
+        'required' => ['nombre'],
+        'search' => ['a.nombre', 'a.nacionalidad'],
+        'order' => 'a.nombre ASC',
+    ],
+    'categorias' => [
+        'table' => 'categorias',
+        'from' => 'categorias c',
+        'select' => 'c.*',
+        'idColumn' => 'c.id',
+        'columns' => ['nombre', 'descripcion'],
+        'required' => ['nombre'],
+        'search' => ['c.nombre', 'c.descripcion'],
+        'order' => 'c.nombre ASC',
+    ],
+    'estudiantes' => [
+        'table' => 'estudiantes',
+        'from' => 'estudiantes e',
+        'select' => 'e.*',
+        'idColumn' => 'e.id',
+        'columns' => ['matricula', 'nombre', 'carrera', 'cuatrimestre', 'correo', 'telefono', 'activo'],
+        'required' => ['matricula', 'nombre'],
+        'search' => ['e.matricula', 'e.nombre', 'e.carrera', 'e.correo'],
+        'order' => 'e.nombre ASC',
+    ],
+    'usuarios' => [
+        'table' => 'usuarios',
+        'from' => 'usuarios u',
+        'select' => 'u.id, u.nombre, u.correo, u.rol, u.activo, u.created_at, u.updated_at',
+        'idColumn' => 'u.id',
+        'columns' => ['nombre', 'correo', 'password_hash', 'rol', 'activo'],
+        'required' => ['nombre', 'correo'],
+        'search' => ['u.nombre', 'u.correo', 'u.rol'],
+        'order' => 'u.nombre ASC',
+    ],
+    'libros' => [
+        'table' => 'libros',
+        'from' => 'libros l LEFT JOIN autores a ON a.id = l.autor_id LEFT JOIN categorias c ON c.id = l.categoria_id',
+        'select' => 'l.*, a.nombre AS autor, c.nombre AS categoria',
+        'idColumn' => 'l.id',
+        'columns' => [
+            'titulo',
+            'isbn',
+            'autor_id',
+            'categoria_id',
+            'editorial',
+            'anio_publicacion',
+            'total_ejemplares',
+            'disponibles',
+            'ubicacion',
+            'activo',
+        ],
+        'required' => ['titulo'],
+        'search' => ['l.titulo', 'l.isbn', 'a.nombre', 'c.nombre', 'l.editorial', 'l.ubicacion'],
+        'order' => 'l.titulo ASC',
+    ],
+];
